@@ -1,0 +1,37 @@
+esphome:
+  name: magna3-build-test
+
+esp32:
+  variant: esp32
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+
+logger:
+esp32_ble_tracker:
+
+external_components:
+  - source:
+      type: local
+      path: ../components
+    components: [magna3]
+
+ble_client:
+  - id: magna3_test
+    mac_address: "00:00:00:00:00:00"
+    auto_connect: false
+
+sensor:
+  - platform: magna3
+    ble_client_id: magna3_test
+    update_interval: never
+    flow:
+      name: "Pump Estimated Flow"
+    head:
+      name: "Pump Head"
+    speed:
+      name: "Pump RPM"
+    power:
+      name: "Pump Electrical Power"
+    temperature:
+      name: "Pump Water Temperature"
