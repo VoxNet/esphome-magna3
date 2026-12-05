@@ -25,7 +25,7 @@ jobs:
         with:
           ref: ${{ inputs.pr_number > 0 && format('refs/pull/{0}/merge', inputs.pr_number) || github.sha }}
           persist-credentials: false
-      - name: Compile with ESPHome 2026.11.2
+      - name: Compile with latest stable ESPHome
         run: |
-          docker run --rm --volume "$GITHUB_WORKSPACE:/config" \
-            ghcr.io/esphome/esphome:2026.11.2 compile ci/magna3-build.yaml
+          docker run --rm --pull=always --volume "$GITHUB_WORKSPACE:/config" \
+            ghcr.io/esphome/esphome:stable compile ci/magna3-build.yaml
