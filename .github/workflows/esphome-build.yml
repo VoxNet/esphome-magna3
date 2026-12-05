@@ -1,5 +1,5 @@
 name: ESPHome build
-run-name: ${{ inputs.pr_number > 0 && format('ESPHome build for PR #{0}', inputs.pr_number) || 'ESPHome build for main' }}
+run-name: ${{ inputs.pr_number > 0 && format('ESPHome build for PR {0}', inputs.pr_number) || 'ESPHome build for main' }}
 
 on:
   workflow_dispatch:
